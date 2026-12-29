@@ -1,0 +1,128 @@
+{
+  "python": {
+    "file": "python.zip",
+    "url": "https://www.python.org/ftp/python/3.14.6/python-3.14.6-embed-amd64.zip",
+    "sha256": "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c",
+    "size": 12570832,
+    "kind": "python"
+  },
+  "windows": [
+    {
+      "file": "imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+      "sha256": "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7",
+      "size": 38893844,
+      "kind": "ffmpeg"
+    },
+    {
+      "file": "msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/57/99/0571bb13baed5596b7b941254a51ed1bb70fa81e6f8d2bac25b104a84aa3/msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl",
+      "sha256": "55a017355394fa78f87dbab6967cf2131398671ca0a77f8c97dadfc6c6f3de38",
+      "size": 2110765,
+      "kind": "vc"
+    },
+    {
+      "file": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "size": 12710543,
+      "kind": "wheel"
+    },
+    {
+      "file": "onnxruntime-1.32.0-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/50/bcc038601b4c044f07925ac11dc04e8ad4bbea87db9b4b3a2ac0823c6ddb/onnxruntime-1.32.0-cp314-cp314-win_amd64.whl",
+      "sha256": "2b08ee990d00ab2ee129c5e039f7339963335a4d76f5bd22bfb4f896ae1cec0a",
+      "size": 17123630,
+      "kind": "wheel"
+    },
+    {
+      "file": "sherpa_onnx-2.0.4-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/f1/4c/fe3f65b1b81153c3d986c2216cb30830baa1a1ba23546282e54937b5f57b/sherpa_onnx-2.0.4-cp314-cp314-win_amd64.whl",
+      "sha256": "750c9ebaddfb3de27e27dd78385d8a0dea9f8c333f4678e8aa05f959150983f5",
+      "size": 2920803,
+      "kind": "wheel"
+    },
+    {
+      "file": "sherpa_onnx_core-2.0.4-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/17/1c/c257f40d17c228c627961f7d65fbb2aa4397c7393cb6779b99eeb32f9947/sherpa_onnx_core-2.0.4-py3-none-win_amd64.whl",
+      "sha256": "c4ae7a06bedc35b52f1278c2dbddd5d33758ae0573a11357bcf87577c8502574",
+      "size": 18346926,
+      "kind": "wheel"
+    },
+    {
+      "file": "webview.zip",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3537.50/microsoft.web.webview2.1.0.3537.50.nupkg",
+      "sha256": "5ea526bbd728adda0da4d31219267e96460494a427e4894c4e09d9f320f4b9aa",
+      "size": 8957746,
+      "kind": "webview"
+    }
+  ],
+  "media": [
+    {
+      "file": "voice.rnnn",
+      "url": "https://raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn",
+      "sha256": "70bb6685eb0c2a1d18e2918dca3fbfbd39317010b1802eb1b6ea73a92f3fdec0",
+      "size": 297646,
+      "kind": "file",
+      "target": "assets/voice.rnnn"
+    },
+    {
+      "file": "face_landmarker.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "size": 3758596,
+      "kind": "file",
+      "target": "assets/face_landmarker.task"
+    },
+    {
+      "file": "vision.tgz",
+      "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.22-rc.20250304.tgz",
+      "sha256": "22394f64b4ad92d1e97a586ea08002d73735a390b726af40beac9bb3b0cc6563",
+      "size": 6164508,
+      "kind": "vision",
+      "members": {
+        "package/wasm/vision_wasm_internal.js": "web/lib/wasm/vision_wasm_internal.js",
+        "package/wasm/vision_wasm_nosimd_internal.js": "web/lib/wasm/vision_wasm_nosimd_internal.js",
+        "package/vision_bundle.mjs": "web/lib/vision_bundle.mjs",
+        "package/wasm/vision_wasm_internal.wasm": "web/lib/wasm/vision_wasm_internal.wasm",
+        "package/wasm/vision_wasm_nosimd_internal.wasm": "web/lib/wasm/vision_wasm_nosimd_internal.wasm"
+      }
+    },
+    {
+      "file": "pinyin.tgz",
+      "url": "https://registry.npmjs.org/pinyin-pro/-/pinyin-pro-3.26.0.tgz",
+      "sha256": "23c44e8e80e1e59ae472dbb335ba5dfe2a63e9cf1ffe2619087f394307f1cd64",
+      "size": 310550,
+      "kind": "pinyin",
+      "members": {
+        "package/dist/index.mjs": "web/lib/pinyin.mjs"
+      }
+    }
+  ],
+  "speech": [
+    {
+      "file": "silero_vad.onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "size": 643854,
+      "kind": "file",
+      "target": "assets/silero_vad.onnx"
+    },
+    {
+      "file": "tokens.txt",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt",
+      "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+      "size": 315894,
+      "kind": "file",
+      "target": "assets/tokens.txt"
+    },
+    {
+      "file": "model.int8.onnx",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx",
+      "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+      "size": 239233841,
+      "kind": "file",
+      "target": "assets/model.int8.onnx"
+    }
+  ]
+}

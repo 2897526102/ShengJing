@@ -1,0 +1,83 @@
+声镜 ShengJing 1.1.0  ·  来源与许可
+
+本仓库中由声镜项目编写的代码及原创说明使用根目录 LICENSE 中的 MIT 许可。
+示例媒体、第三方图标、依赖及模型各有许可。公开项目源码不改变这些条款。
+启动器从上游下载运行所需的组件。地址、版本与 SHA-256 见 scripts/dependencies.json、
+app/requirements.txt 及 start.command。请勿将装有个人数据或受限模型的目录打包分享。
+
+一、示例视频、演示与图片  ·  CC BY-SA 4.0
+
+WIKITONGUES — Ying speaking Henan Chinese
+作者与出镜者为 Wikitongues、Ying Li。原片及许可见
+https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Ying_speaking_Henan_Chinese.webm
+https://creativecommons.org/licenses/by-sa/4.0/
+
+声镜项目截取约 6.56–26.40 秒的内容并进行了裁剪、转码和自动转写。程序截图、
+教程录屏及试听使用同一段素材。试听加入白噪声和前后静音，再进行降噪。
+app/assets/demo.mp4、示例转写及 app/help 中由这段视频改编的图像、录屏、音频
+按相同的 CC BY-SA 4.0 许可分享。再次分享改编内容时请保留作者、来源、改动
+说明和相同许可。出镜者与原作者均未为本项目背书。
+
+二、可选的普通话研究模型
+
+仓库与通用下载包均不含该模型权重。只有用户阅读并确认个人研究与学习用途后，
+程序才会按需下载。使用者须核对 lip-research.txt 和上游的适用条件。本项目不授予
+模型商用许可。未经相应授权，请勿复制或发布安装后的 app/models 目录。
+Pingchuan Ma 等，Visual Speech Recognition for Multiple Languages。
+ONNX 转换由 Dantian777 / Lip_Reader 发布。
+https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages
+https://github.com/Dantian777/Lip_Reader/blob/8079996b40e19dda81c548c16fae7176462fd4d7/LICENSE
+https://www.vipazoo.cn/CMLR.html
+
+三、语音、图像与界面
+
+• SenseVoice Small，阿里巴巴 FunAudioLLM / ModelScope FunASR。
+  本地转写使用 sherpa-onnx 发布的 INT8 模型及词表。模型许可见 funasr-license.txt。
+  https://github.com/FunAudioLLM/SenseVoice
+  https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+  https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+• sherpa-onnx 和 sherpa-onnx-core，k2-fsa，Apache-2.0，见 sherpa.txt。
+  https://github.com/k2-fsa/sherpa-onnx
+• Silero VAD，Silero Team，MIT，见 silero.txt。
+  https://github.com/snakers4/silero-vad
+• GregorR / rnnoise-models，somnolent-hogwash-2018-09-01/sh.rnnn。
+  安装时改名为 voice.rnnn，供 FFmpeg arnndn 使用。见 rnnoise.txt。
+  https://github.com/GregorR/rnnoise-models
+• Google MediaPipe Tasks Vision、WebAssembly 与 Face Landmarker float16 v1。
+  见 mediapipe.txt 及模型页面。
+  https://github.com/google-ai-edge/mediapipe
+  https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+• pinyin-pro，MIT，见 pinyin.txt。
+  https://github.com/zh-lx/pinyin-pro
+• 界面中的 Lucide Static 0.468.0 图标以 SVG 路径呈现。Lucide Contributors / Feather，
+  ISC 和 MIT，见 lucide.txt。字体由系统提供。
+  https://lucide.dev/
+
+四、处理引擎和系统组件
+
+• 本仓库不附带 FFmpeg 二进制。启动器通过 imageio-ffmpeg 获取独立可执行文件。
+  imageio-ffmpeg 包许可见 imageio-ffmpeg.txt。FFmpeg 具体许可取决于构建选项，
+  可用 ffmpeg -L 及 ffmpeg -buildconf 查看。Windows x64 所选上游构建启用了 GPL。
+  再分发自行打包的版本前请核对源代码、第三方库及许可证义务。
+  https://ffmpeg.org/legal.html
+  https://github.com/imageio/imageio-ffmpeg
+  https://www.gyan.dev/ffmpeg/builds/
+• NumPy 及其依赖许可见安装后的 numpy-*.dist-info/licenses。Microsoft ONNX Runtime
+  许可见 onnxruntime.txt 和包内第三方声明。
+  https://numpy.org/
+  https://github.com/microsoft/onnxruntime
+• Windows 版使用 Python Software Foundation 的嵌入式 CPython，见安装后的
+  app/runtime/LICENSE.txt。Visual C++ 运行库采用上游 Microsoft 许可。
+  https://www.python.org/downloads/windows/
+  https://pypi.org/project/msvc-runtime/
+• Microsoft.Web.WebView2 SDK 的 .NET 及加载组件见 webview2.txt 和包内声明。
+  WebView2 Runtime 由操作系统或 Microsoft 提供。
+  https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3537.50
+  https://developer.microsoft.com/microsoft-edge/webview2/
+• macOS / Linux 启动器下载并校验 uv 以创建独立 Python 环境。
+  https://github.com/astral-sh/uv
+
+五、可选服务
+
+Codex、OpenAI 或兼容 API 由使用者按需配置。仓库不附带账户、密钥或订阅。
+请在发送片段前了解所用服务的费用、数据处理规则和使用条件。

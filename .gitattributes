@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.command text eol=lf
+*.png binary
+*.ico binary
+*.mp4 binary
+*.wav binary
+app/web/icons.js linguist-vendored
+app/licenses/** linguist-documentation
+app/help/** linguist-documentation

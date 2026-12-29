@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>声镜 · 影音工作台</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="brand"><img src="logo.svg" alt="" width="34" height="34"><span>声镜</span></div>
+  <i class="divider"></i>
+  <button id="library" class="filebutton" title="切换或管理本次导入的素材"><i data-icon="film"></i><b id="filename">影音工作台</b><span id="demoTag" class="tag" hidden>示例</span><i data-icon="chevron-down"></i></button>
+  <div class="grow"></div>
+  <button id="settings" class="model-status" title="模型与隐私设置"><i data-icon="sliders-horizontal"></i><span>模型设置</span><span id="clientBadge" hidden></span></button>
+  <i class="divider short"></i>
+  <button id="record" class="record-btn" title="麦克风录音" aria-label="录音"><i data-icon="mic"></i><span>录音</span></button>
+  <button id="import" class="button soft"><i data-icon="plus"></i><span>导入</span></button>
+  <button id="export" class="button primary"><i data-icon="share"></i><span>导出</span></button>
+</header>
+<input id="file" type="file" multiple hidden accept="video/*,audio/*">
+<input id="project" type="file" hidden accept=".json">
+<main id="workspace">
+  <section class="desk">
+    <div id="viewer" class="viewer">
+      <div id="stage" class="stage">
+        <canvas id="backdrop" aria-hidden="true"></canvas>
+        <div id="screen">
+          <video id="movie" preload="auto" playsinline disablepictureinpicture></video>
+          <canvas id="tracking"></canvas>
+        </div>
+        <audio id="voice" preload="auto"></audio>
+        <div id="audioArt" hidden>
+          <canvas id="art"></canvas>
+          <span class="audioGlyph" data-icon="audio-lines"></span>
+          <h2 id="audioTitle"></h2><p id="audioSubtitle"></p>
+        </div>
+        <div class="hud" id="hud">
+          <div class="hud-left"><span id="resolution"></span></div>
+          <div class="glass" id="zoomBox">
+            <button id="minusZoom" title="缩小（−）" aria-label="缩小"><i data-icon="minus"></i></button>
+            <button id="zoomReset" title="双击画面或点此恢复原始大小">100%</button>
+            <button id="plusZoom" title="放大（+）" aria-label="放大"><i data-icon="plus"></i></button>
+            <i class="divider"></i>
+            <button id="full" title="全屏（F）" aria-label="全屏"><i data-icon="maximize"></i></button>
+          </div>
+        </div>
+        <div id="reticleHint" hidden></div>
+        <div id="loupe" hidden>
+          <div class="lensHead"><i data-icon="scan-face"></i><span id="lensText">口部特写</span><button id="lensClose" title="收起特写"><i data-icon="x"></i></button></div>
+          <canvas id="mouth" width="480" height="230"></canvas>
+        </div>
+        <div id="captions" hidden><span></span></div>
+        <div id="loading" hidden><i class="spin" data-icon="loader-circle"></i><span>准备画面</span></div>
+        <div id="empty" hidden>
+          <img src="logo.svg" width="66" alt=""><h2>导入一段视频或录音</h2>
+          <p>把文件拖到这里，或从电脑中选择</p>
+          <div><button class="button primary" id="emptyImport"><i data-icon="plus"></i>选择文件</button><button id="demoOpen" class="button ghost">体验示例</button></div>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="timebox"><b id="playTime">00:00.00</b><span>/</span><span id="duration">00:00.00</span></div>
+        <div class="play-buttons">
+          <button id="prev" title="上一帧（←）" aria-label="上一帧"><i data-icon="step-back"></i></button>
+          <button id="back" title="回退 5 秒（J）" aria-label="回退 5 秒"><i data-icon="rotate-ccw"></i><small>5</small></button>
+          <button id="play" title="播放或暂停（空格）" aria-label="播放或暂停"><i data-icon="play"></i></button>
+          <button id="forward" title="前进 5 秒（L）" aria-label="前进 5 秒"><i data-icon="rotate-cw"></i><small>5</small></button>
+          <button id="next" title="下一帧（→）" aria-label="下一帧"><i data-icon="step-forward"></i></button>
+        </div>
+        <div class="play-options">
+          <button id="speed" title="播放速度">1×</button>
+          <button id="mute" title="静音（M）" aria-label="静音"><i data-icon="volume-2"></i></button>
+          <input id="volume" type="range" min="0" max="1" value="1" step=".01" aria-label="音量">
+          <button id="cc" title="字幕（C）" aria-label="字幕"><i data-icon="captions"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="timeline surface">
+      <div class="tl-head">
+        <button class="head-tool" id="track" title="追踪口部，拖动或点击画面切换目标（T）"><i data-icon="scan-face"></i><span>口部特写</span></button>
+        <button class="head-tool" id="mark" title="保存当前帧或添加时间标记（K）"><i data-icon="camera"></i><span>截取关键帧</span></button>
+        <button class="round-tool" id="shelf" title="查看关键帧和时间标记" aria-label="查看关键帧"><i data-icon="images"></i><span id="pickCount">0</span></button>
+        <div class="grow"></div>
+        <div id="rangeOptions">
+          <button id="in" title="设为选区起点（I）">[</button>
+          <button id="range" title="编辑选区起止时间">全部</button>
+          <button id="out" title="设为选区终点（O）">]</button>
+        </div>
+        <button id="loop" class="icon-btn" title="循环播放选区（R）" aria-label="循环"><i data-icon="repeat"></i></button>
+        <button id="resetRange" class="icon-btn" title="清除选区并显示完整时间轴" aria-label="重置选区"><i data-icon="rotate-ccw"></i></button>
+      </div>
+      <div id="scrub" tabindex="0" role="slider" aria-label="素材时间轴">
+        <canvas id="timeline"></canvas>
+        <i id="playhead"></i>
+        <div id="tip" hidden></div>
+      </div>
+      <div class="tl-foot">
+        <span id="tlHint">拖动选择片段 · 点击跳转</span>
+        <div class="grow"></div>
+        <button id="tlMinus" title="缩小时间轴" aria-label="缩小时间轴"><i data-icon="zoom-out"></i></button>
+        <input id="tlZoom" type="range" min="0" max="100" step="1" value="0" aria-label="时间轴比例">
+        <button id="tlPlus" title="放大时间轴" aria-label="放大时间轴"><i data-icon="zoom-in"></i></button>
+      </div>
+    </div>
+  </section>
+  <aside class="surface inspector">
+    <div class="audio-tools" id="enhancer">
+      <div class="line">
+        <div class="tool-icon"><i data-icon="audio-lines"></i></div>
+        <div class="grow"><h3>人声增强</h3><p id="soundHint">原声音轨</p></div>
+        <button class="small-link" id="intensity" title="增强强度">标准<i data-icon="chevron-down"></i></button>
+        <button id="enhance" role="switch" aria-checked="false" aria-label="人声增强"><span></span></button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="分析工具">
+      <button data-tab="speech" class="on"><i data-icon="text"></i>转写</button>
+      <button data-tab="lips"><i data-icon="scan-line"></i>读唇</button>
+      <button data-tab="review"><i data-icon="list-checks"></i>核对</button>
+    </nav>
+    <section id="speech" class="panel">
+      <div class="panel-heading"><h2>语音转写</h2><span class="count" id="rowCount"></span><div class="grow"></div>
+        <button id="find" class="icon-btn" title="搜索转写（Ctrl + F）" aria-label="搜索转写"><i data-icon="search"></i></button>
+        <button id="moreText" class="icon-btn" title="转写操作" aria-label="转写操作"><i data-icon="ellipsis"></i></button></div>
+      <div class="subline" id="asrSource"></div>
+      <div id="searchbar" hidden><i data-icon="search"></i><input id="query" type="search" placeholder="查找关键词"><span id="hits"></span><button id="endSearch"><i data-icon="x"></i></button></div>
+      <div id="transcript" class="content-scroll"></div>
+      <div class="panel-bottom">
+        <div class="choices">
+          <button id="language"><i data-icon="languages"></i><span>自动检测</span><i data-icon="chevron-down"></i></button>
+          <button id="asrRange"><span>全部素材</span><i data-icon="chevron-down"></i></button>
+        </div>
+        <button class="button primary wide" id="transcribe"><i data-icon="audio-lines"></i><span>开始转写</span></button>
+      </div>
+    </section>
+    <section id="lips" class="panel" hidden>
+      <div class="panel-heading"><h2>口型识别</h2><span class="tag">实验性</span><div class="grow"></div><button id="lipHelp" class="icon-btn" title="读唇使用方法"><i data-icon="circle-help"></i></button></div>
+      <div id="lipBody" class="content-scroll padded"></div>
+      <div class="panel-bottom" id="lipBottom">
+        <div class="choices"><button id="lipLanguage"><i data-icon="languages"></i><span>普通话</span><i data-icon="chevron-down"></i></button><button id="lipSource"><span>模型设置</span><i data-icon="chevron-down"></i></button></div>
+        <button id="analyzeLip" class="button primary wide"><i data-icon="scan-line"></i><span>识别选区口型</span></button>
+      </div>
+    </section>
+    <section id="review" class="panel" hidden>
+      <div class="panel-heading"><h2>陈述核对</h2><div class="grow"></div><button id="reviewHelp" title="核对范围" class="icon-btn"><i data-icon="info"></i></button></div>
+      <div id="reviewBody" class="content-scroll padded"></div>
+      <div class="panel-bottom" id="reviewBottom"><button id="compare" class="button primary wide"><i data-icon="list-checks"></i><span>核对陈述</span></button></div>
+    </section>
+    <section id="frames" class="panel" hidden>
+      <div class="panel-heading"><h2 id="frameTitle">关键帧</h2><span id="frameCount" class="count"></span><div class="grow"></div><button id="closeFrames" class="icon-btn" title="返回分析"><i data-icon="x"></i></button></div>
+      <div id="frameBody" class="content-scroll padded"></div>
+      <div class="panel-bottom"><button id="capture" class="button primary wide"><i data-icon="camera"></i>截取当前帧</button></div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <button id="privacy"><i data-icon="lock-keyhole"></i><span id="privacyText">本地处理</span></button>
+  <span id="sourceInfo"></span>
+  <div class="grow"></div>
+  <button id="help"><i data-icon="keyboard"></i>操作指南</button>
+</footer>
+<div id="job" class="surface" hidden><i class="spin" data-icon="loader-circle"></i><div class="grow"><b></b><div class="meter"><i></i></div></div><button id="cancel">取消</button></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="drop" hidden><i data-icon="file-up"></i><b>松开以导入视频或录音</b></div>
+<div id="pop" class="surface" hidden></div>
+<dialog id="recorder" class="modal" aria-labelledby="recStatus">
+  <div class="rec-head"><h2>麦克风录音</h2><button id="recClose" aria-label="关闭录音"><i data-icon="x"></i></button></div>
+  <div class="recording-info"><div class="rec-indicator"><i data-icon="mic"></i></div>
+  <strong id="recTime">00:00.0</strong><b id="recStatus" aria-live="polite">准备录音</b>
+  <p id="recNotice"></p></div>
+  <div class="rec-foot">
+    <button class="button ghost" id="recCancel">取消</button>
+    <button class="button rec-primary" id="recBegin"><i data-icon="mic"></i>开始录音</button>
+    <button class="button soft" id="recHold" hidden>暂停</button>
+    <button class="button rec-primary" id="recStop" hidden><i data-icon="square"></i>停止</button>
+    <button class="button soft" id="recSave" hidden>另存原录音</button>
+    <button class="button primary" id="recUse" hidden>导入工作台</button>
+  </div>
+</dialog>
+<dialog id="dialog" class="modal" aria-labelledby="dialogTitle"><div id="modalTop"><h2 id="dialogTitle"></h2><button id="dismiss" title="关闭" aria-label="关闭"><i data-icon="x"></i></button></div><div id="modalBody"></div><div id="modalFoot"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

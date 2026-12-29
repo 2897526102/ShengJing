@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>声镜 · 使用指南</title>
+<link rel="icon" href="app/web/logo.svg">
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;color:#1d1d1f;background:#f5f5f7;font-size:16px;--blue:#066ed5;--sub:#656a74}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}p,li{font-size:15px;line-height:1.85;color:#4e545f}
+button{cursor:pointer;border:0;border-radius:9px;font:inherit;background:transparent;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #82c1ff;outline-offset:3px}
+nav,main,footer{width:min(100% - 56px,1060px);margin:auto}
+header{background:white;border-bottom:1px solid #e6e6ea}nav,.brand,.links,.tabs{display:flex;align-items:center}
+nav{justify-content:space-between;min-height:66px;gap:24px}.brand{font-size:20px;font-weight:670;gap:10px;white-space:nowrap}.brand img{width:34px}.brand small{margin-left:3px;padding-left:14px;border-left:1px solid #d9dee5;font-size:14px;color:#686d78;font-weight:450}.links{gap:25px}.links a{font-size:14px;color:#414753}
+h1{font-size:clamp(29px,4.25vw,49px);font-weight:650;letter-spacing:-1.4px;line-height:1.28}h2{font-size:clamp(21px,2.5vw,28px);font-weight:650;line-height:1.45;letter-spacing:-.35px}h3{font-size:17px;font-weight:660}
+section{margin:24px 0;background:white;border:1px solid #ebecef;border-radius:25px;padding:32px 36px;box-shadow:0 4px 12px #161a2504;overflow:hidden}
+.hero{display:grid;grid-template-columns:.91fr 1.25fr;align-items:center;gap:38px;padding:34px 35px;margin-top:30px}
+.kicker{color:var(--blue);font-size:13px;font-weight:640;letter-spacing:.9px;margin-bottom:11px}.hero p{margin:15px 0 21px}.hero .tip{font-size:13px;line-height:1.75;color:#717783;margin-top:13px}
+video{display:block;width:100%;background:#f5f5f7;border-radius:15px;box-shadow:0 0 0 1px #0001,0 9px 30px #131c3021}small{font-size:13px}small.hint{color:var(--sub);display:block;margin-top:18px;text-align:center}
+.btn{font-size:14px;font-weight:550;color:white;background:#007aff;padding:12px 21px;border-radius:100px;transition:background .15s}.btn:hover{background:#006de1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:23px}
+.grid>div+div{border-left:1px solid #e8e8ed;padding-left:28px}.grid p{margin-top:9px;font-size:14px}.grid b.n{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;background:#edf5ff;color:#0571d9;border-radius:50%;font-size:15px;margin:0 0 15px}
+.tabs{flex-wrap:wrap;gap:4px;margin:18px 0 13px;padding:4px;background:#f0f1f5;border-radius:12px;width:fit-content}
+.tabs button{padding:9px 16px;font-size:14px;line-height:1.2;color:#636875}.tabs button[aria-pressed=true]{background:white;color:#121419;font-weight:600;box-shadow:0 1px 5px #171e3220}
+#shot{display:block;width:100%;height:auto;border-radius:15px;border:1px solid #edeef2;margin-top:17px}
+#caption{min-height:3.7em}
+.audio{display:grid;grid-template-columns:.95fr 1.2fr;gap:44px;align-items:center}.audio p{margin-top:12px}
+.audio-box{background:#f6f7fa;border-radius:18px;padding:14px 20px 18px;min-width:0}.audio-box .tabs{margin:0 0 12px;width:100%;flex-wrap:nowrap;background:#e7eaf0}
+.audio-box button{flex:1}.audio-box p{font-size:13px;color:var(--sub);margin:8px 0 0}audio{width:100%;display:block}
+.audiosrc{display:flex;gap:14px;margin-top:9px;font-size:12px}
+details{border-top:1px solid #e8e9ed;padding:16px 0}details:first-of-type{margin-top:16px}details:last-child{padding-bottom:0}summary{font-weight:570;cursor:pointer;line-height:1.5}details p{margin-top:8px}
+code,kbd{font-size:13px;font-family:Consolas,monospace;border-radius:5px;background:#f3f4f6;padding:3px 6px;overflow-wrap:anywhere}kbd{color:#1d1f26;border:1px solid #dfe3ea;box-shadow:0 1px 1px #0001;white-space:nowrap}
+aside{margin-top:22px;border-radius:14px;background:#edf5ff;padding:16px 19px;line-height:1.8;font-size:14px;color:#2c4b6d}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 34px;margin-top:13px}.keys p{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid #ededef;padding:9px 0;font-size:14px}.keys kbd{line-height:1.45}
+footer{padding:6px 0 55px}footer p{font-size:13px;color:#6e7480;line-height:1.85;margin:5px 1px}
+@media(max-width:880px){.hero,.audio{grid-template-columns:1fr;gap:23px}.hero{padding:29px 26px}.hero h1 br{display:none}.grid{grid-template-columns:1fr;gap:22px}.grid>div+div{border:0;padding:0}.grid b.n{float:left;margin:-3px 10px 0 0}.keys{grid-template-columns:repeat(2,1fr)}.links{gap:16px}.links a:last-child{display:none}}
+@media(max-width:610px){nav,main,footer{width:calc(100% - 26px)}.links{gap:12px}.links a:nth-child(3){display:none}.brand{gap:7px;font-size:18px}.brand img{width:29px}.brand small{font-size:12px;padding-left:8px}.links a{font-size:13px}h1{letter-spacing:-.6px}section,.hero{border-radius:20px;margin:15px 0;padding:22px 18px}.tabs{gap:2px}.tabs button{font-size:13px;padding:8px 11px}.keys{grid-template-columns:1fr}.audio-box{padding:12px}.hero p,p{font-size:14px}video{border-radius:10px}#shot{border-radius:9px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><img src="app/web/logo.svg" alt="">声镜<small>使用指南</small></div>
+<div class="links"><a href="#try">增强试听</a><a href="#features">操作图解</a><a href="#api">模型接入</a><a href="#qa">常见问题</a></div></nav></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">声镜 1.1　·　开源版</div><h1>从一段访谈<br>开始。</h1>
+  <p>完整解压后，Windows 双击 <strong>Start.cmd</strong>，macOS 或 Linux 在终端运行 <code>sh start.command</code>。 先听一小句，再放大口部，逐帧核对声音与画面。</p><button class="btn" id="watch">播放 39 秒演示</button>
+  <div class="tip">首次准备运行环境需要联网。此后可使用本地功能。</div></div>
+ <div><video id="intro" preload="auto" muted playsinline controls poster="app/help/home.png" src="app/help/quick.mp4"></video>
+ <small class="hint">实机录屏 · 无声讲解字幕 · 已缩短等待时间</small></div>
+</section>
+<section><h2>第一次使用</h2>
+ <div class="grid">
+  <div><b class="n">1</b><h3>打开素材</h3><p>点击「导入」或拖入文件。视频可用 MP4、MOV、MKV、WebM 等，录音可用 WAV、M4A、MP3、FLAC 等。点左上角文件名切换素材。示例访谈附有预先生成的字幕，可以随时重新转写。</p></div>
+  <div><b class="n">2</b><h3>听清一小句</h3><p>先试「标准」人声增强，点开关可切回原声。再点「开始转写」，选一句的时间码设为片段。拖动蓝色选区边缘即可微调，按 R 循环。双击字幕可改字和时间。</p></div>
+  <div><b class="n">3</b><h3>回看与导出</h3><p>双击画面局部放大，滚轮可调到 8 倍，按住拖动画面。按 K 保存关键时刻，再点关键帧数量打开列表。导出支持原图 PNG、片段 MP4、音频 WAV / MP3、字幕 SRT、报告 TXT 和记录 JSON。</p></div>
+ </div>
+</section>
+<section class="audio" id="try">
+ <div><h2>听听增强前后</h2><p>下面两版来自同一段访谈。测试时加入了白噪声，开头约 1.6 秒只包含底噪。播放后可在同一时间点切换，先听环境声，再听说话的清晰度。</p></div>
+ <div class="audio-box"><div class="tabs" id="mix"><button data-src="before" aria-pressed="true">加噪原声</button><button data-src="after" aria-pressed="false">强力增强</button></div>
+ <audio id="sound" preload="metadata" controls src="app/help/before.wav"></audio>
+ <p>强力模式有时会压掉轻声或齿音。对照检查建议保留原声。</p>
+ <div class="audiosrc"><a href="app/help/before.wav">打开原声 WAV</a><a href="app/help/after.wav">打开增强 WAV</a></div></div>
+</section>
+<section id="features">
+ <h2>点选功能，查看实机画面</h2>
+ <div id="views" class="tabs"><button data-id="lips" aria-pressed="true">口部定位</button><button data-id="strip">逐帧图</button><button data-id="pair">音轨对照</button><button data-id="frames">关键帧</button><button data-id="review">陈述核对</button><button data-id="export">导出</button></div>
+ <p id="caption">在「读唇」页选取 0.4 到 8 秒的正面发言。多人画面先点「指定人物」，再点目标嘴部。自动跟踪失败且位置稳定时可手动框选。双击口部小窗可放大到主画面。</p>
+ <a id="zoom" href="app/help/lips.png" target="_blank" rel="noopener"><img width="1440" height="900" id="shot" alt="口部定位界面，点击查看大图" src="app/help/lips.png"></a>
+</section>
+<section id="api"><h2>选一种接入方式</h2>
+ <div class="grid">
+  <div><h3>直接本机使用</h3><p>在「模型设置」里选择「仅本地」。不填密钥也能降噪、转写、逐帧查看、提取关键帧和比对中文候选。支持普通话、粤语、英语、日语和韩语的离线语音转写。</p></div>
+  <div><h3>使用已登录的 Codex</h3><p>打开「模型设置」→「Codex」，保持默认模型，点「连接并验证」。程序用一张随机色块图验证文字和图像能力，通过后自动启用。无需另填密钥。模型调用通常需要联网并使用账号额度。<a href="https://developers.openai.com/codex/noninteractive/">Codex 文档</a></p></div>
+  <div><h3>使用多模态 API</h3><p>选择 OpenAI 并输入个人 API 密钥，或选「兼容 API」填写服务商根地址、协议和支持多张图片的模型名。可使用本机 <code>http://127.0.0.1:端口/v1</code>，远程需 HTTPS。密钥仅用于本次会话。</p></div>
+ </div>
+ <aside>检测连接只发一段测试文字。实际分析前会列出发送内容，取消即停止发送。外部读唇提交选区口部拼图、语言与帧信息。陈述核对提交转写和对照材料。仅在勾选 API 转写后才会发送选定音频，服务须支持 <code>/audio/transcriptions</code>。使用外部服务请核实费用、数据保留规则和素材授权。</aside>
+ <details><summary>无声视频如何获取候选字句？</summary><p>选好 0.4–8 秒单人正面片段，点「本地逐帧预览」检查嘴部清晰度。选择 Codex 或多模态接口后，点「识别选区口型」。模型可能只给出少量片段，也可能无法判断。已知可能的说法时，可在「中文候选比对」输入 2–12 句，按每行一句比较。</p><p>个人学习可在读唇页单独启用「普通话专用模型」。首次启用会显示许可，缺少文件时从 GitHub 下载约 188 MB。仅供个人学习研究，不得商用。已启用时，候选比对可逐字定位，这些位置按照给定文字强制对齐。它不代表选项已被证实。<a href="app/licenses/lip-research.txt">模型许可原文</a></p></details>
+ <details><summary>为什么无声读唇和语音转写会不同？</summary><p>多个音节可能共享相近的可见口型，音调和许多舌部动作无法从正面画面还原。口型识别也会受方言、分辨率、遮挡、剪辑和声画偏移影响。原片被完全抹掉的声音不能靠降噪复原。口型候选与转写分开保存，请结合原始记录核实。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9524756/">读唇研究资料</a></p></details>
+ <details><summary>API 连接通过，但图片或语音失败怎么办？</summary><p>请核对模型是否支持多张图片、协议是否匹配，试着缩短选区。语音功能需另外配置语音转写模型。OpenAI 默认使用 Responses 接口和 <code>gpt-transcribe</code>。具体以账号可用模型为准。<a href="https://developers.openai.com/api/docs/guides/images-vision/">图像输入文档</a> · <a href="https://developers.openai.com/api/docs/guides/speech-to-text/">语音转写文档</a></p></details>
+</section>
+<section id="qa"><h2>常见问题</h2>
+ <details><summary>Codex 已登录，声镜还需要验证吗？</summary><p>「已登录」说明声镜已找到本机账号。你可以直接在「读唇」或「核对」中使用。想确认网络和看图能力时，点击「连接并验证」。顶部变为绿色的「Codex 已连接」表示本次会话已验证。为节省额度，重启后只检查本机登录。</p><p>如果刚更新或切换账号，点击「重新检测」。多版本并存时，声镜自动查找较新的兼容版本。若仍连接失败，请先在 Codex 桌面版确认可以对话，使用默认模型重试。选择 Codex 时，转写仍在本机运行。<a href="https://developers.openai.com/codex/auth/">登录帮助</a></p></details>
+ <details open><summary>程序能判断说话人是否撒谎吗？</summary><p>不能可靠判断。紧张、停顿、目光和语音变化都可能有多种原因。程序的「核对」页会标出原文里的时间、数字、肯否表述或对照材料之间的差异，方便跳回相应片段并追问。请先排除不同说话人、转写偏差和自我更正。程序不给出心理定性或说谎分数。<a href="https://www.annualreviews.org/content/journals/10.1146/annurev-psych-010418-103135">非言语线索与欺骗研究综述</a></p></details>
+ <details><summary>录音和笔记怎样下次接着用？</summary><p>点击「录音」后，只有再按下「开始录音」才会请求麦克风。按停止后先另存原录音，再导入工作台。若已导入，可从「导出」保存原始录音。若要继续编辑，另存一份 JSON。下次先打开相同原文件，从左上文件菜单选择「载入复核记录」。JSON 包含文字、候选、标记和笔记，不含音视频、口部图片或 API 凭据。兼容的字幕可直接拖入 SRT / VTT。</p></details>
+ <details><summary>播放停住或没有声音怎么办？</summary><p>请检查默认扬声器或连接耳机。若音频设备长时间未响应，声镜会切换为静音预览，点音量图标可重试。播放器的静音和播放速度不会改变导出的文件。源视频没有音轨时可直接使用「读唇」。</p></details>
+ <details><summary>素材会保存在哪里？</summary><p>原片保持原样。程序仅在本机回环地址启动处理服务。预览、上传副本、增强和中间文件存放在系统临时目录，正常退出后清理，异常退出可能留下残余。导出内容和研究模型不会随会话删除。处理长视频需要额外磁盘空间。请只处理已获得许可的内容。</p></details>
+ <details><summary>程序打不开怎么办？</summary><p>在可写目录完整解压。Windows x64 初次启动会准备依赖并尝试编译桌面宿主，网页版本可用浏览器打开。macOS 和 Linux 版本需 curl 或 wget、校验工具及解包工具。若启动失败，请在终端查看提示和 README 中的排查方法。</p></details>
+</section>
+<section><h2>常用按键</h2><div class="keys">
+ <p>播放或暂停<kbd>空格</kbd></p><p>逐帧后退或前进<kbd>← →</kbd></p><p>后退或前进 5 秒<kbd>J / L</kbd></p>
+ <p>设置起点或终点<kbd>I / O</kbd></p><p>循环选区<kbd>R</kbd></p><p>截帧或标记<kbd>K</kbd></p>
+ <p>口部特写<kbd>T</kbd></p><p>字幕开关<kbd>C</kbd></p><p>静音或恢复<kbd>M</kbd></p>
+ <p>全屏或返回<kbd>F / Esc</kbd></p><p>缩放画面<kbd>滚轮</kbd></p><p>恢复原始倍率<kbd>0</kbd></p>
+</div></section>
+</main>
+<footer>
+<p>声镜 1.1 · <a href="app/licenses/来源与许可.txt">组件来源与许可</a> · 离线转写由阿里巴巴 FunAudioLLM 的 SenseVoice Small 提供，口部追踪使用 MediaPipe。</p>
+<p>示例和演示画面取自 Wikitongues 与 Ying Li 的 <a href="https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Ying_speaking_Henan_Chinese.webm">Ying speaking Henan Chinese</a>，选段经转码、截取和自动转写。对照音频加入白噪声并进行了人声增强。示例改编内容按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 提供。</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const intro=$("intro"),audio=$("sound");
+$("watch").onclick=()=>{audio.pause();intro.scrollIntoView({block:"center",behavior:"smooth"});intro.play().catch(()=>{});};
+const captions={
+ lips:$("caption").textContent,
+ strip:"从左到右、从上到下查看连续口部图像，每页最多 25 格。灰色叉号表示该次采样没有定位到嘴部。若画面模糊、多人切换或失去跟踪，请缩短片段并重新选择目标。",
+ pair:"「本地转写两版」会分别识别当前选区的原声和增强音轨，不改动字幕。可以把结果填入中文候选框，再加入自己的备选句比较。两版都可能听错。",
+ frames:"按 K 抓取当前原片画面，或在录音里标记时间。打开关键帧列表，点击缩略图可添加笔记、保存 PNG。自动提取按画面变化和清晰度选帧。超过 60 万帧或无时间戳时，步进使用标称帧率估算。",
+ review:"先完成转写，确认数字和时间无误，再把可验证的材料粘贴到「核对」页。比较结果会保留原文与时间。系统不根据停顿、表情或声音给出真假结论。",
+ export:"音频和 MP4 可导出全部或选区，使用当前选中的音轨。PNG 保留原分辨率。复核记录 JSON 用来继续编辑，文本报告 TXT 方便阅读。字幕 SRT 使用完整素材的时间轴。"
+};
+function select(el){for(const btn of el.parentElement.children)btn.setAttribute("aria-pressed",String(btn===el))}
+document.querySelectorAll("#views button").forEach(btn=>btn.onclick=()=>{
+ select(btn);const id=btn.dataset.id;$("caption").textContent=captions[id];$("shot").src=$("zoom").href="app/help/"+id+".png";$("shot").alt=btn.textContent+"界面，点击查看大图";
+});
+let run=0;
+document.querySelectorAll("#mix button").forEach(btn=>btn.onclick=()=>{
+ if(btn.getAttribute("aria-pressed")==="true")return;
+ const t=audio.currentTime,resume=!audio.paused,step=++run;select(btn);
+ audio.pause();audio.onloadedmetadata=()=>{if(step===run)audio.currentTime=Math.min(t,Math.max(0,audio.duration-.04))};
+ audio.src="app/help/"+btn.dataset.src+".wav";audio.load();if(resume)audio.play().catch(()=>{});
+});
+</script>
+</body>
+</html>
